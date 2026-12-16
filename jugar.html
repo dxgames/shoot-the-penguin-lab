@@ -12,7 +12,7 @@
   #fs,#resume{position:fixed;bottom:12px;z-index:10;border:none;cursor:pointer;
       background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;
       padding:10px 14px;border-radius:12px}
-  #fs{right:12px}
+  #fs{right:12px;top:12px;bottom:auto}
   #resume{left:12px;font-size:17px;font-weight:700}
 </style>
 <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
@@ -29,7 +29,7 @@ window.addEventListener("load", () => {
   player = ruffle.createPlayer();
   document.getElementById("player").appendChild(player);
   player.load({ url: "assets/conquer-antarctica-sin-botones.swf?v=2", autoplay: "on",
-                unmuteOverlay: "hidden", scale: "exactFit", letterbox: "off" });
+                unmuteOverlay: "hidden", scale: "showAll", letterbox: "on" });
 });
 function sendP() {
   if (player) { try { player.focus(); } catch(e) {} }
