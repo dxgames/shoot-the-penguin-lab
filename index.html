@@ -9,39 +9,24 @@
   html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden}
   #player{width:100vw;height:100vh}
   #player ruffle-player{width:100%;height:100%}
-  #fs,#resume{position:fixed;bottom:12px;z-index:10;border:none;cursor:pointer;
+  #fs{position:fixed;right:12px;top:12px;z-index:10;border:none;cursor:pointer;
       background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;
       padding:10px 14px;border-radius:12px}
-  #fs{right:12px;top:12px;bottom:auto}
-  #resume{left:12px;font-size:17px;font-weight:700}
 </style>
 <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 </head>
 <body>
 <div id="player"></div>
-<button id="resume" title="Reanudar (tecla P)">▶ Reanudar</button>
 <button id="fs" title="Pantalla completa">⛶</button>
 <script>
 window.RufflePlayer = window.RufflePlayer || {};
-let player = null;
 window.addEventListener("load", () => {
   const ruffle = window.RufflePlayer.newest();
-  player = ruffle.createPlayer();
+  const player = ruffle.createPlayer();
   document.getElementById("player").appendChild(player);
-  player.load({ url: "assets/conquer-antarctica-sin-botones.swf?v=2", autoplay: "on",
+  player.load({ url: "assets/conquer-antarctica-sin-botones-v3.swf", autoplay: "on",
                 unmuteOverlay: "hidden", scale: "showAll", letterbox: "on" });
 });
-function sendP() {
-  if (player) { try { player.focus(); } catch(e) {} }
-  for (const type of ["keydown", "keyup"]) {
-    const ev = new KeyboardEvent(type, {key: "p", code: "KeyP", bubbles: true, cancelable: true});
-    Object.defineProperty(ev, "keyCode", {get: () => 80});
-    Object.defineProperty(ev, "which", {get: () => 80});
-    (player || document).dispatchEvent(ev);
-    document.dispatchEvent(new KeyboardEvent(type, {key: "p", code: "KeyP", bubbles: true, cancelable: true}));
-  }
-}
-document.getElementById("resume").addEventListener("click", sendP);
 document.getElementById("fs").addEventListener("click", () => {
   const el = document.documentElement;
   if (document.fullscreenElement) document.exitFullscreen();
