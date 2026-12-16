@@ -24,7 +24,7 @@ window.addEventListener("load", () => {
   const ruffle = window.RufflePlayer.newest();
   const player = ruffle.createPlayer();
   document.getElementById("player").appendChild(player);
-  player.load({ url: "assets/conquer-antarctica-sin-botones.swf", autoplay: "on",
+  player.load({ url: "assets/conquer-antarctica-sin-botones.swf?v=2", autoplay: "on",
                 unmuteOverlay: "hidden", scale: "exactFit", letterbox: "off" });
 });
 document.getElementById("fs").addEventListener("click", () => {
